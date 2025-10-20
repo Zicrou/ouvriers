@@ -1,0 +1,46 @@
+<div id="<%= dom_id ouvrier %>">
+    <h2><%= ouvrier.nom %> <%= ouvrier.prenom %></h2>
+    <p>
+        <strong>Photo:</strong>
+        <%= ouvrier.photo %>
+    </p>
+     <p>
+        <strong>Telephone:</strong>
+        <%= ouvrier.telephone %>
+    </p>
+    <p>
+        <strong>Adresse:</strong>
+        <%= ouvrier.adresse %>
+    </p>
+    <p>
+        <strong>Telephone2:</strong>
+        <%= ouvrier.telephone2 %>
+    </p>
+    <p>
+        <strong>Numero CNI:</strong>
+        <%= ouvrier.numerocni %>
+    </p>
+    <p>
+        <strong>Photo CNI:</strong>
+        <%= ouvrier.photocni %>
+    </p>
+    
+    <p>
+        <strong>Metier:</strong>
+        <%= ouvrier.metier.name %>
+    </p>
+    <p>
+        <strong>Domaine:</strong>
+        <%= ouvrier.domaine.name %>
+    </p>
+    
+    <p>
+        <strong>Departement:</strong>
+        <%= ouvrier.departement.name if ouvrier.departement %>
+    </p>
+    <p>
+        <strong>region:</strong>
+        <%= ouvrier.region.name %>
+    </p>
+    
+</div>

@@ -1,0 +1,155 @@
+<div class="container">
+
+ <div class="row d-flex justify-content-center">
+  <div class="col-sm-12">
+   <%= link_to 'New Ouvrier', new_ouvrier_path, class:"btn btn-primary mt-5" %>
+  </div>
+ </div>
+  <h1>Rechercher des Ouvriers</h1>
+
+  <!-- SEARCH FORM -->
+    <%= form_for Ouvrier.new, url: recherche_ouvriers_path, method: :get do |form| %>
+  <div class="row d-flex justify-content-center">
+    <div class="form-group col-lg-4">
+      <%= form.label :region_id %>
+      <%= form.collection_select(:region_id, Region.order(:name), :id, :name,
+        {
+          include_blank: true
+        },
+        onchange: 'getIDRegion()',
+        class:"form-select"
+      ) %>
+    </div>
+
+
+    <div class="form-group departements col-lg-4" data-departements="<%= @departements.to_json %>">
+      <%= form.label :Zone %>
+      <%= form.collection_select(:departement_id, Departement.all, :id, :name,
+        {
+          include_blank: true
+        },
+        class: "form-select"
+      ) %>
+    </div>
+  </div>
+
+  <div class="row mt-5 d-flex justify-content-center">
+    <div class="form-group col-lg-4">
+      <%= form.label :domaine_id %>
+      <%= form.collection_select(:domaine_id, Domaine.order(:name), :id, :name,
+        {
+          include_blank: true
+        },
+        onchange: 'getIDDomaine()',
+        class: "form-select"
+      ) %>
+    </div>
+  
+    <div class="form-group metiers col-lg-4" data-metiers="<%= @metiers.to_json %>">
+      <%= form.label :metier_id %>
+      <%= form.collection_select(:metier_id, Metier.order(:name), :id, :name,
+        {
+          include_blank: true
+        },
+        class: "form-select"
+      ) %>
+    </div>
+  </div>
+      <div class="row m-3 d-flex justify-content-center">
+        <div class="form-group col-lg-4">
+          <%= form.submit 'Rechercher', class:"form-control btn btn-primary" %>
+        </div>
+  <%# if defined?(@query) && @query.present?  %>
+    <%#= link_to 'Réinitialiser', ouvriers_path %>
+  <%# end %>
+  <% end %>
+</div>
+
+  
+    <!--RENDER SIDEBAR -->  
+    <!-- RENDER SIDEBAR IF LOG IN AS SITE_ADMIN -->  
+      
+      <%# if logged_in?(:site_admin, :trusted) %>  
+        <!-- <div class="col-sm-3">
+          <%#= render 'shared/g_l_sidebar'%> 
+        </div>
+      <%# end %> -->
+      <!-- END RENDERRING SIDEBAR -->
+</div>
+
+
+<h1 style=color:red;><u><%= @liste_des_ouvrier %></u></h1>  
+
+<!--div class="row"-->
+      
+  <!-- SHOWING THE OUVRIERS -->
+  <div class="row d-flex justify-content-center">
+  <div class="mt-5 col-sm-9 offset-sm-1">
+    <% if @ouvriers.nil? or @ouvriers.empty? %>
+      <div class="card text-center">  
+        <div class="card-header">
+          <span>Pas d'ouvrier</span>
+        </div>
+        <div class="card-body">
+          <h1 class="card-title">Aucun ouvrier avec ce profil</h1>
+          <div class="row">
+            <div class="col-md-6"></div>
+            <div class="col-md-6"></div>
+          </div>
+        </div>
+        <div class="card-footer text-muted">
+          <span style=>CiiLaaBokK</span>
+        </div>
+      </div>
+    <% else %>
+      <% @ouvriers.each do |ouvrier| %>
+        <div class="card text-center">  
+          <div class="card-header">
+          <span><%= ouvrier.region.name + "(" + ouvrier.departement.name + ")" %></span>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title"><%= ouvrier.domaine.name + " / " + ouvrier.metier.name%></h2>
+            <p><%#= image_tag ouvrier.photo.to_s, width:"10%" if !ouvrier.photo.nil?%></p>
+            <div class="row">
+              <div class="col-md-6">
+                <p class="card-text" style=text-align:left; ><%= ouvrier.nom + " " + ouvrier.prenom%></p>
+                <p class="card-text" style=text-align:left; >Adresse : <%= ouvrier.adresse %></p>
+              </div>
+              <div class="col-md-6">
+                <p class="card-text" style=text-align:right; >Téléphone 1 :+221 <%= ouvrier.telephone %></p>
+                <p class="card-text" style=text-align:right; >Téléphone 2 :+221 <%= ouvrier.telephone2 %></p>
+              </div>
+            </div>
+            <!-- a href="#" class="btn btn-primary">Go somewhere</a -->
+          </div>
+          <div class="card-footer text-muted">
+            <span style=>CiiLaaBokK</span>
+            <span style=margin:auto; ><%= link_to 'Show', ouvrier %></span>
+            <span style=margin:auto;><%= link_to 'Edit', edit_ouvrier_path(ouvrier)  %></span>
+            <span style=margin:auto;><%= link_to 'Destroy', ouvrier, method: :delete, data: { confirm: 'Are you sure?' } %></span>
+          </div>
+        </div>
+        <hr>
+      <% end %>
+    <% end %>
+  </div>
+  </div>
+  <!-- ENDING THE OUVRIERS -->
+
+ <!--RENDER SIDEBAR -->  
+ <!-- RENDER SIDEBAR IF LOG IN AS SITE_ADMIN -->  
+  
+  <%# if logged_in?(:site_admin, :trusted) %>  
+    <!--div class="col-md-3">
+      <%#= render 'shared/g_l_sidebar'%> 
+    </div-->
+  <%# end %>
+  <!-- END RENDERRING SIDEBAR -->
+  <!--/div-->
+
+  
+  <br>
+
+
+
+  </div>  

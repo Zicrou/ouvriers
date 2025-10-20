@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @metier %>
+
+<div>
+  <%= link_to "Edit this metier", edit_metier_path(@metier) %> |
+  <%= link_to "Back to metiers", metiers_path %>
+
+  <%= button_to "Destroy this metier", @metier, method: :delete %>
+</div>

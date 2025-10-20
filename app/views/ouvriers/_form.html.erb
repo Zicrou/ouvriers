@@ -1,0 +1,123 @@
+<div class="">
+<div class="container mx-5">
+  <%= form_with(model: ouvrier, local: true, class:"") do |form| %>
+    <% if ouvrier.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(ouvrier.errors.count, "error") %> prohibited this metier from being saved:</h2>
+      <ul>
+        <% ouvrier.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+      <%# ouvrier.errors.full_messages.each do |error| %>
+      <%#= alert_generator error %>
+    <% end %>
+        </ul>
+      </div>
+
+    <div class="row g-3 ">
+      <div class="form-group col-md-4">
+        <%= form.label :photocni %>
+        <%= form.file_field :photocni, class:"form-control", type:"file" %>
+      </div>
+
+      <div class="form-group col-md-4">
+        <%= form.label :photo %>
+        <%= form.file_field :photo, class:"form-control", type:"file" %>
+      </div>
+
+      <div class="form-group col-md-4">
+          <%= form.label :Numro_CNI %>
+          <%= form.text_field :numerocni, class:"form-control"%>
+        </div>
+    </div>
+
+      <div class="row g-3 mt-2">
+        <div class="form-group col-md-6">
+          <%= form.label :Nom %>
+          <%= form.text_field :nom, class:"form-control"%>
+        </div>
+
+        <div class="form-group col-md-6">
+          <%= form.label :Prénom %>
+          <%= form.text_field :prenom, class:"form-control"%>
+        </div>
+      </div>
+
+      <div class="row g-3 mt-2">
+        <div class="form-group col-md-6">
+          <%= form.label :Téléphone %>
+          <%= form.text_field :telephone, class:"form-control"%>
+        </div>
+
+        <div class="form-group col-md-6">
+          <%= form.label :Téléphone_2 %>
+          <%= form.text_field :telephone2, class:"form-control"%>
+        </div>
+      </div>
+
+      <div class="row g-3 mt-2"> 
+        <div class="form-group col-md-6">
+          <%= form.label :domaine_id %>
+          <%= form.collection_select(:domaine_id, Domaine.all, :id, :name,
+            {
+              include_blank: true
+            },
+              onchange: 'getIDDomaine()',
+              class: 'form-control'
+          ) 
+          %>
+        </div>
+
+        <div class="form-group metiers col-md-6" data-metiers="<%= @metiers.to_json %>">
+          <%= form.label :metier_id %>
+          <%= form.collection_select(:metier_id, Metier.all, :id, :name,
+              {
+                include_blank: true
+              },
+              class: 'form-select'
+            ) 
+          %>
+        </div>
+      </div>
+
+      <div class="row g-3 mt-2">
+        <div class="form-group col-md-6">
+          <%= form.label :region_id %>
+          <%= form.collection_select(:region_id, Region.all, :id, :name,
+              {
+                include_blank: true
+              },
+              onchange: 'getIDRegion()',
+              class: 'form-select'
+            ) 
+          %>
+        </div>
+
+        
+        <div class="form-group departements col-md-6" data-departements="<%= @departements.to_json %>"">
+          <%= form.label :Zone %>
+          <%= form.collection_select(:departement_id, Departement.all, :id, :name,
+              {
+                include_blank: true
+              },
+              class: 'form-select'
+            ) 
+          %>
+        </div> 
+      </div>
+
+
+      <div class="form-group g-3">
+        <%= form.label :Adresse %>
+        <%= form.text_field :adresse, class:"form-control"%>
+      </div>
+  
+
+      <div class="actions mt-3">
+        <%= form.submit class:"form-control btn btn-primary" %>
+      </div>
+    </div>
+    <% end %>
+    </div>
+</div>
