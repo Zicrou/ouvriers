@@ -1,46 +1,34 @@
-<div id="<%= dom_id ouvrier %>">
-    <h2><%= ouvrier.nom %> <%= ouvrier.prenom %></h2>
-    <p>
-        <strong>Photo:</strong>
-        <%= ouvrier.photo %>
-    </p>
-     <p>
-        <strong>Telephone:</strong>
-        <%= ouvrier.telephone %>
-    </p>
-    <p>
-        <strong>Adresse:</strong>
-        <%= ouvrier.adresse %>
-    </p>
-    <p>
-        <strong>Telephone2:</strong>
-        <%= ouvrier.telephone2 %>
-    </p>
-    <p>
-        <strong>Numero CNI:</strong>
-        <%= ouvrier.numerocni %>
-    </p>
-    <p>
-        <strong>Photo CNI:</strong>
-        <%= ouvrier.photocni %>
-    </p>
-    
-    <p>
-        <strong>Metier:</strong>
-        <%= ouvrier.metier.name %>
-    </p>
-    <p>
-        <strong>Domaine:</strong>
-        <%= ouvrier.domaine.name %>
-    </p>
-    
-    <p>
-        <strong>Departement:</strong>
-        <%= ouvrier.departement.name if ouvrier.departement %>
-    </p>
-    <p>
-        <strong>region:</strong>
-        <%= ouvrier.region.name %>
-    </p>
-    
+<div class="row" id="<%= dom_id ouvrier %>">
+    <div class="row d-flex justify-content-center">
+        <div class="mt-5 col-sm-9 offset-sm-1">
+            <div class="card text-center">  
+                <div class="card-header">
+                    <span><%= ouvrier.region.name + "(" + ouvrier.departement.name + ")" %></span>
+                </div>
+                <div class="card-body">
+                    <h2 class="card-title"><%= ouvrier.domaine.name + " / " + ouvrier.metier.name%></h2>
+                    <div class="row d-flex justify-content-center">
+                        <div class="col-md-3 me-auto flex-fill" style="">
+                            <p class="card-text" style="text-align:left;"><%= ouvrier.prenom + " " + ouvrier.nom%></p>
+                            <p class="card-text" style="text-align:left;">Adresse : <%= ouvrier.adresse %></p>
+                        </div>
+                        <div class="col-md-3 flex-fill" style="">
+                            <%= image_tag ouvrier.photo, width:"70%" if ouvrier.photo.attached? %> 
+                        </div>
+                        <div class="col-md-3 text-start flex-fill" style="">
+                            <p class="card-text" style="">Téléphone 1 :+221<%= ouvrier.telephone %></p>
+                            <p class="card-text" style="text-align:left;" >Téléphone 2 :+221 <%= ouvrier.telephone2 %></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer text-muted">
+                    <span style=>CiiLaaBokK</span>
+                    <span style=margin:auto; ><%= link_to 'Show', ouvrier %></span>
+                    <span style=margin:auto;><%= link_to 'Edit', edit_ouvrier_path(ouvrier)  %></span>
+                    <span style=margin:auto;><%= link_to 'Destroy', ouvrier, method: :delete, data: { confirm: 'Are you sure?' } %></span>
+                </div>
+            </div>
+        <hr>
+        </div>
+    </div>
 </div>

@@ -9,27 +9,36 @@ class OuvriersController < ApplicationController
     @regions = Region.all
     @metiers = Metier.all
     @domaines = Domaine.all
-    @ouvriers = Ouvrier.all
+    @ouvriers = Ouvrier.order(created_at: :desc)
   end
 
 
   def filtered
-    @region = params[:regionId]
-    @domaine = params[:domaineId]
-    if !@region.nil?
-      @departements = Departement.where(region_id:@region)
-      puts "region= "+ @region
-      respond_to do |format|
-        format.json { render json: @departements }
-      end
-
-    elsif !@domaine.nil?
-      @metiers = Metier.where(domaine_id:@domaine)
-      puts "domaine= "+ @domaine
-      respond_to do |format|
-        format.json { render json: @metiers }
-      end
+    if params[:regionId].present?
+      departements = Region.find(params[:regionId]).departements
+      render json: departements
+    elsif params[:domaineId].present?
+      metiers = Domaine.find(params[:domaineId]).metiers
+      render json: metiers
+    else
+      render json: []
     end
+    # @region = params[:regionId]
+    # @domaine = params[:domaineId]
+    # if !@region.nil?
+    #   @departements = Departement.where(region_id:@region)
+    #   puts "region= "+ @region
+    #   respond_to do |format|
+    #     format.json { render json: @departements }
+    #   end
+
+    # elsif !@domaine.nil?
+    #   @metiers = Metier.where(domaine_id:@domaine)
+    #   puts "domaine= "+ @domaine
+    #   respond_to do |format|
+    #     format.json { render json: @metiers }
+    #   end
+    # end
     #render :index
     
   end

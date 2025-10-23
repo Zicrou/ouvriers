@@ -5,7 +5,7 @@ class Ouvrier < ApplicationRecord
     belongs_to :departement
     belongs_to :region  
 
-    validates_presence_of :nom, :prenom, :telephone, :adresse, :metier_id, :domaine_id, :region_id, :departement_id, :numerocni, :user_id
+    validates_presence_of :nom, :prenom, :telephone, :adresse, :metier_id, :domaine_id, :region_id, :departement_id, :user_id
     
   
     has_one_attached :photocni
